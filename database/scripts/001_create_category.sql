@@ -7,7 +7,7 @@
 CREATE TABLE IF NOT EXISTS "CATEGORY" (
     "id" INTEGER UNIQUE,
     "name" STRING NOT NULL
-        CHECK (length(trim(name)) > 0) UNIQUE,
+        CHECK (length(trim(name)) > 0 AND length("name") <= 240) UNIQUE,
     "description" STRING,
 
     PRIMARY KEY ("id" AUTOINCREMENT)
