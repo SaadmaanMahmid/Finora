@@ -48,7 +48,7 @@ class ExpenseDatabaseTests(TestCase):
     def create_expense(self):
         return Expense.objects.create(
             title="Weekly groceries",
-            amount=Decimal("85.50"),
+            amount=Decimal("95.75"),
             expense_date=timezone.localdate(),
             payment_method=PaymentMethod.CREDIT_CARD,
             category=self.category,
@@ -87,7 +87,7 @@ class ExpenseDatabaseTests(TestCase):
         )
         self.assertEqual(
             saved_expense.amount,
-            Decimal("85.50")
+            Decimal("95.75")
         )
         self.assertEqual(
             saved_expense.category_id,
@@ -97,7 +97,7 @@ class ExpenseDatabaseTests(TestCase):
     def test_update_expense(self):
         expense = self.create_expense()
         expense.title = "Updated grocery expense"
-        expense.amount = Decimal("95.75")
+        expense.amount = Decimal("135.65")
         expense.save()
         expense.refresh_from_db()
         self.assertEqual(
@@ -106,7 +106,7 @@ class ExpenseDatabaseTests(TestCase):
         )
         self.assertEqual(
             expense.amount,
-            Decimal("95.75")
+            Decimal("135.65")
         )
 
     def test_delete_expense(self):
