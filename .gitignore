@@ -5,6 +5,7 @@
 # Local SQLite databases
 /database/*
 !/database/.gitkeep
+!/database/scripts/
 *.db
 *.sqlite
 *.sqlite3
