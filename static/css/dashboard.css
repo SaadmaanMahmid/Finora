@@ -71,3 +71,21 @@
     margin-top: var(--spacing-sm);
     color: #CBD5E1;
 }
+
+/* ==========================================
+   Financial Summary
+   ========================================== */
+
+.financial-summary {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: var(--spacing-lg);
+
+    margin-bottom: var(--spacing-xl);
+}
+
+.welcome-card {
+    margin-bottom: var(--spacing-xl);
+}

@@ -1,0 +1,121 @@
+/* ==========================================
+   Finora - Reusable UI Components
+   ========================================== */
+
+/* Financial summary cards */
+
+.summary-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: var(--spacing-lg);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        box-shadow var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.summary-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+}
+
+/* Card header */
+
+.summary-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.summary-card-title {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Card value */
+
+.summary-card-value {
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.8px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Card description */
+
+.summary-card-description {
+    margin-top: var(--spacing-sm);
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-regular);
+}
+
+/* Summary icons */
+
+.summary-icon {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 13px;
+}
+
+/* Icon colour variations */
+
+.icon-teal {
+    background-color: #CCFBF1;
+    color: #0F766E;
+}
+
+.icon-blue {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.icon-purple {
+    background-color: #EDE9FE;
+    color: #6D28D9;
+}
+
+.icon-orange {
+    background-color: #FFEDD5;
+    color: #C2410C;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .summary-card {
+        transition: none;
+    }
+
+    .summary-card:hover {
+        transform: none;
+    }
+}
