@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    Dashboard | Finora
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-heading">
+
+    <h1>Dashboard</h1>
+
+    <p>
+        Here's an overview of your personal finances.
+    </p>
+
+</section>
+
+<section class="welcome-card">
+
+    <div class="welcome-content">
+
+        <span class="welcome-label">
+            GETTING STARTED
+        </span>
+
+        <h2>Welcome to Finora</h2>
+
+        <p>
+            A brighter view of your finances.
+        </p>
+
+        <p>
+            Start organizing your spending by creating
+            your first expense category.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

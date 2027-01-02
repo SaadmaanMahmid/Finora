@@ -1,0 +1,58 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en-CA">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Finora{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/variables.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/base.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/layout.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/components.css' %}">
+
+    {% block extra_css %}
+    {% endblock %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/responsive.css' %}">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        {% include "includes/sidebar.html" %}
+
+        <div class="main-workspace">
+
+            {% include "includes/header.html" %}
+
+            <main class="main-content">
+
+                {% block content %}
+                {% endblock %}
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

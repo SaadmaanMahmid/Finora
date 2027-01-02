@@ -1,0 +1,73 @@
+.dashboard-heading {
+    margin-bottom: var(--spacing-xl);
+}
+
+.dashboard-heading h1 {
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.8px;
+}
+
+.dashboard-heading p {
+    margin-top: var(--spacing-sm);
+    color: var(--color-text-secondary);
+}
+
+.welcome-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: var(--spacing-2xl);
+
+    background: linear-gradient(
+        115deg,
+        #0F172A 0%,
+        #134E4A 100%
+    );
+
+    border-radius: var(--radius-lg);
+    color: var(--color-text-inverse);
+}
+
+.welcome-card::after {
+    content: "";
+
+    position: absolute;
+    right: -70px;
+    top: -130px;
+
+    width: 380px;
+    height: 380px;
+
+    border: 60px solid rgba(94, 234, 212, 0.08);
+    border-radius: 50%;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 1;
+
+    max-width: 540px;
+}
+
+.welcome-label {
+    display: inline-block;
+    margin-bottom: var(--spacing-md);
+
+    color: var(--color-accent);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 2px;
+}
+
+.welcome-content h2 {
+    margin-bottom: var(--spacing-md);
+
+    font-size: 32px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.8px;
+}
+
+.welcome-content p {
+    margin-top: var(--spacing-sm);
+    color: #CBD5E1;
+}
