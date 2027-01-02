@@ -1,0 +1,108 @@
+<section class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Recent Expenses</h2>
+
+            <p class="panel-subtitle">
+                Your latest five transactions
+            </p>
+        </div>
+
+    </div>
+
+    {% if recent_expenses %}
+
+        <div class="table-container">
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th scope="col">Expense</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Date</th>
+                        <th scope="col" class="text-right">
+                            Amount
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for expense in recent_expenses %}
+
+                        <tr>
+
+                            <td>
+                                <div class="expense-title">
+                                    {{ expense.title }}
+                                </div>
+
+                                <div class="expense-payment">
+                                    {{ expense.get_payment_method_display }}
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="category-badge">
+                                    {{ expense.category.name }}
+                                </span>
+                            </td>
+
+                            <td class="expense-date">
+                                {{ expense.expense_date|date:"M j, Y" }}
+                            </td>
+
+                            <td class="expense-amount text-right">
+                                ${{ expense.amount|floatformat:"2g" }}
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-state-icon">
+
+                <svg width="32" height="32"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="3" y="5"
+                          width="18" height="14" rx="2"/>
+
+                    <path d="M3 10h18"/>
+                    <path d="M7 15h4"/>
+
+                </svg>
+
+            </div>
+
+            <h3>No expenses recorded</h3>
+
+            <p>
+                Your recent transactions will appear
+                here after you record your first expense.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>

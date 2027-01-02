@@ -83,3 +83,34 @@
         height: 40px;
     }
 }
+
+/* Dashboard activity panels */
+
+@media (max-width: 1280px) {
+
+    .dashboard-activity {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-activity {
+        gap: var(--spacing-md);
+    }
+
+    .dashboard-panel {
+        padding: var(--spacing-md);
+    }
+
+    .empty-state {
+        min-height: 220px;
+
+        padding: var(--spacing-lg)
+                 var(--spacing-sm);
+    }
+
+    .panel-header h2 {
+        font-size: var(--font-size-base);
+    }
+}

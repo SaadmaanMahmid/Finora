@@ -1,0 +1,87 @@
+<section class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Spending by Category</h2>
+
+            <p class="panel-subtitle">
+                Current month
+            </p>
+        </div>
+
+    </div>
+
+    {% if category_spending %}
+
+        <div class="category-spending-list">
+
+            {% for category in category_spending %}
+
+                <div class="category-spending-item">
+
+                    <div class="category-spending-header">
+
+                        <span class="category-name">
+                            {{ category.category__name }}
+                        </span>
+
+                        <span class="category-amount">
+                            ${{ category.total|floatformat:"2g" }}
+                        </span>
+
+                    </div>
+
+                    <progress
+                        class="spending-progress"
+                        value="{{ category.percentage|floatformat:'1u' }}"
+                        max="100"
+                        aria-label="{{ category.category__name }} spending">
+                    </progress>
+
+                    <span class="category-percentage">
+                        {{ category.percentage|floatformat:1 }}%
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-state-icon">
+
+                <svg width="32" height="32"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M3 3v18h18"/>
+                    <path d="M8 16v-5"/>
+                    <path d="M13 16V6"/>
+                    <path d="M18 16V9"/>
+
+                </svg>
+
+            </div>
+
+            <h3>No spending data yet</h3>
+
+            <p>
+                Your monthly spending breakdown will
+                appear here once you record expenses.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
