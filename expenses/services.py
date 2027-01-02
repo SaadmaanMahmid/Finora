@@ -69,7 +69,7 @@ def get_category_spending():
     return category_spending
 
 
-def get_recent_expenses(limit=50):
+def get_recent_expenses(limit=5):
     return (
         Expense.objects
         .select_related("category")
