@@ -1,0 +1,116 @@
+@media (max-width: 768px) {
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: var(--spacing-md);
+    }
+
+    .sidebar-brand {
+        margin-bottom: var(--spacing-md);
+    }
+
+    .navigation-label,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .navigation-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .navigation-link {
+        padding: 10px 12px;
+        font-size: var(--font-size-sm);
+    }
+
+    .main-workspace {
+        margin-left: 0;
+    }
+
+    .app-header {
+        padding: var(--spacing-md);
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+    }
+
+    .main-content {
+        padding: var(--spacing-md);
+    }
+
+    .welcome-card {
+        padding: var(--spacing-lg);
+    }
+
+    .welcome-content h2 {
+        font-size: var(--font-size-2xl);
+    }
+}
+
+/* Medium-sized desktop screens and tablets */
+
+@media (max-width: 1200px) {
+
+    .financial-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 600px) {
+
+    .financial-summary {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .summary-card {
+        padding: var(--spacing-md);
+    }
+
+    .summary-card-value {
+        font-size: var(--font-size-2xl);
+    }
+
+    .summary-icon {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Dashboard activity panels */
+
+@media (max-width: 1280px) {
+
+    .dashboard-activity {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-activity {
+        gap: var(--spacing-md);
+    }
+
+    .dashboard-panel {
+        padding: var(--spacing-md);
+    }
+
+    .empty-state {
+        min-height: 220px;
+
+        padding: var(--spacing-lg)
+                 var(--spacing-sm);
+    }
+
+    .panel-header h2 {
+        font-size: var(--font-size-base);
+    }
+}

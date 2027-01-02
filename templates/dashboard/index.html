@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    Dashboard | Finora
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-heading">
+
+    <h1>Dashboard</h1>
+
+    <p>
+        Here's an overview of your personal finances.
+    </p>
+
+</section>
+
+
+{% if category_count == 0 %}
+
+<section class="welcome-card">
+
+    <div class="welcome-content">
+
+        <span class="welcome-label">
+            GETTING STARTED
+        </span>
+
+        <h2>Welcome to Finora</h2>
+
+        <p>
+            A brighter view of your finances.
+        </p>
+
+        <p>
+            Start organizing your spending by creating
+            your first expense category.
+        </p>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<section class="financial-summary"
+         aria-label="Financial summary">
+
+    {% include "includes/summary_card.html" with title="Monthly Spending" value=monthly_spending description="Current month" icon="monthly" icon_class="icon-teal" is_currency=True only %}
+
+    {% include "includes/summary_card.html" with title="Weekly Spending" value=weekly_spending description="Monday to today" icon="weekly" icon_class="icon-blue" is_currency=True only %}
+
+    {% include "includes/summary_card.html" with title="Total Transactions" value=total_transactions description="All recorded expenses" icon="transactions" icon_class="icon-purple" is_currency=False only %}
+
+    {% include "includes/summary_card.html" with title="Categories" value=category_count description="Available categories" icon="categories" icon_class="icon-orange" is_currency=False only %}
+
+</section>
+
+<div class="dashboard-activity">
+
+    {% include "includes/category_spending.html" %}
+
+    {% include "includes/recent_expenses.html" %}
+
+</div>
+
+{% endblock %}
